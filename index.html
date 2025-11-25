@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2.1: Ethics & Duty of Care</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#532A8C',
+                            medium: '#9D8ABB',
+                            accent: '#7ABF49',
+                            lightGreen: '#96BF78',
+                            bg: '#F2F2F2',
+                            lavender: '#C3ACE8'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Segoe UI', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #F2F2F2; }
+        .fade-in { animation: fadeIn 0.5s ease-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .accordion-content { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState } = React;
+
+        // --- DATA ---
+
+        const concepts = [
+            {
+                id: 'ethics',
+                title: "What are Ethics?",
+                icon: "fa-scale-balanced",
+                content: (
+                    <div className="space-y-4 text-gray-700">
+                        <p className="text-lg font-medium text-brand-dark">The difference between "Right" and "Wrong".</p>
+                        <p>While laws tell us what we <strong>must</strong> do, ethics tell us what we <strong>should</strong> do.</p>
+                        <p>Ethics are the moral principles that guide your behaviour. In dentistry, "being ethical" means doing the right thing, even when no one is watching. It is about honesty, fairness, and putting the patient’s well-being first.</p>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
+                            <div className="bg-brand-bg p-3 rounded border-l-4 border-brand-medium">
+                                <span className="block font-bold text-brand-dark text-sm uppercase">Law</span>
+                                <span className="text-sm">Written rules enforced by government.</span>
+                            </div>
+                            <div className="bg-brand-bg p-3 rounded border-l-4 border-brand-accent">
+                                <span className="block font-bold text-brand-dark text-sm uppercase">Ethics</span>
+                                <span className="text-sm">Professional standards guiding behaviour.</span>
+                            </div>
+                        </div>
+                    </div>
+                )
+            },
+            {
+                id: 'duty',
+                title: "Understanding 'Duty of Care'",
+                icon: "fa-hand-holding-medical",
+                content: (
+                    <div className="space-y-4 text-gray-700">
+                        <p className="text-lg font-medium text-brand-dark">The legal obligation to keep people safe.</p>
+                        <p>"Duty of Care" is a legal term, but it is also the foundation of ethical practice. As a Dental Assistant, you have a legal obligation to take reasonable care to <strong>avoid causing harm</strong> to another person.</p>
+                        <p>This applies to both your patients and your colleagues.</p>
+                        
+                        <div className="bg-blue-50 p-4 rounded-lg border border-blue-100 flex items-start">
+                            <i className="fas fa-info-circle text-blue-500 mt-1 mr-3"></i>
+                            <div>
+                                <strong className="block text-blue-800 mb-1">Example:</strong>
+                                <p className="text-sm text-blue-900">If you see a wet floor in the waiting room and ignore it, and a patient slips, you have breached your Duty of Care. You saw a risk and failed to act.</p>
+                            </div>
+                        </div>
+                        <p><strong>In the surgery:</strong> Duty of Care means ensuring instruments are sterilised correctly, patients are wearing safety glasses, and you are alert to their distress.</p>
+                    </div>
+                )
+            },
+            {
+                id: 'code',
+                title: "The Dental Assistant Code of Ethics",
+                icon: "fa-book-open",
+                content: (
+                    <div className="space-y-4 text-gray-700">
+                        <p>You don’t have to guess what "good ethics" looks like. The <strong>Dental Assistants Professional Association (DAPA)</strong> provides a Code of Ethics. This code acts as a roadmap for your professional conduct.</p>
+                        
+                        <div className="space-y-3 mt-4">
+                            <div className="flex items-center p-3 bg-white border border-gray-200 rounded shadow-sm">
+                                <div className="w-10 h-10 rounded-full bg-brand-lavender/30 flex items-center justify-center text-brand-dark mr-3"><i className="fas fa-user-check"></i></div>
+                                <div>
+                                    <h4 className="font-bold text-brand-dark">Scope of Practice</h4>
+                                    <p className="text-sm">Only doing tasks you are trained and qualified to do.</p>
+                                </div>
+                            </div>
+                            <div className="flex items-center p-3 bg-white border border-gray-200 rounded shadow-sm">
+                                <div className="w-10 h-10 rounded-full bg-brand-lavender/30 flex items-center justify-center text-brand-dark mr-3"><i className="fas fa-star"></i></div>
+                                <div>
+                                    <h4 className="font-bold text-brand-dark">Integrity</h4>
+                                    <p className="text-sm">Being honest in your dealings.</p>
+                                </div>
+                            </div>
+                            <div className="flex items-center p-3 bg-white border border-gray-200 rounded shadow-sm">
+                                <div className="w-10 h-10 rounded-full bg-brand-lavender/30 flex items-center justify-center text-brand-dark mr-3"><i className="fas fa-hands-helping"></i></div>
+                                <div>
+                                    <h4 className="font-bold text-brand-dark">Respect (CHCDIV001)</h4>
+                                    <p className="text-sm">Treating all patients with dignity, regardless of their background or behaviour.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                )
+            }
+        ];
+
+        const scenarios = [
+            {
+                id: 1,
+                statement: "Patient safety comes before the schedule.",
+                title: "The Time Saver",
+                scenario: "You are running late. Do you cut a corner in the sterilisation room to save 5 minutes?",
+                answer: "No. Never compromise infection control for speed.",
+                icon: "fa-clock",
+                color: "border-red-500",
+                bg: "bg-red-50"
+            },
+            {
+                id: 2,
+                statement: "Only perform tasks within your Scope of Practice.",
+                title: "The Scope Creep",
+                scenario: "A dentist asks you to do a procedure you aren't qualified for (like scaling teeth).",
+                answer: "You must refuse. It is unsafe and illegal, even if the boss asks you to do it.",
+                icon: "fa-user-shield",
+                color: "border-purple-500",
+                bg: "bg-purple-50"
+            },
+            {
+                id: 3,
+                statement: "Integrity means admitting mistakes immediately.",
+                title: "The Honest Mistake",
+                scenario: "You accidentally drop a sterile instrument but pick it up quickly.",
+                answer: "You must re-sterilise it or get a new one. Using it would be a breach of trust and safety.",
+                icon: "fa-check-double",
+                color: "border-green-500",
+                bg: "bg-green-50"
+            }
+        ];
+
+        // --- COMPONENTS ---
+
+        const AccordionItem = ({ item, isOpen, onClick }) => {
+            return (
+                <div className="mb-4 border border-gray-200 rounded-xl bg-white shadow-sm overflow-hidden transition-all duration-200 hover:shadow-md">
+                    <button 
+                        className={`w-full flex items-center justify-between p-5 text-left focus:outline-none ${isOpen ? 'bg-brand-lavender/20' : 'bg-white'}`}
+                        onClick={onClick}
+                    >
+                        <div className="flex items-center">
+                            <div className={`w-10 h-10 rounded-full flex items-center justify-center text-xl mr-4 transition-colors ${isOpen ? 'bg-brand-dark text-white' : 'bg-brand-bg text-gray-500'}`}>
+                                <i className={`fas ${item.icon}`}></i>
+                            </div>
+                            <h3 className={`text-xl font-bold ${isOpen ? 'text-brand-dark' : 'text-gray-700'}`}>{item.title}</h3>
+                        </div>
+                        <i className={`fas fa-chevron-down text-gray-400 transition-transform duration-300 ${isOpen ? 'transform rotate-180' : ''}`}></i>
+                    </button>
+                    
+                    <div className={`overflow-hidden transition-all duration-500 ease-in-out ${isOpen ? 'max-h-[1000px] opacity-100' : 'max-h-0 opacity-0'}`}>
+                        <div className="p-6 border-t border-gray-100">
+                            {item.content}
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        const ScenarioCard = ({ data }) => {
+            const [revealed, setRevealed] = useState(false);
+
+            return (
+                <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden flex flex-col h-full">
+                    {/* The Statement (Header) */}
+                    <div className="bg-brand-dark p-4 text-white">
+                        <div className="text-xs font-bold uppercase tracking-wider opacity-70 mb-1">The Principle</div>
+                        <div className="font-bold text-lg leading-tight">"{data.statement}"</div>
+                    </div>
+
+                    {/* The Scenario (Body) */}
+                    <div className="p-6 flex-grow relative">
+                        <div className="flex items-start mb-4">
+                            <div className={`w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center text-xl mr-4 ${data.bg} text-gray-700`}>
+                                <i className={`fas ${data.icon}`}></i>
+                            </div>
+                            <div>
+                                <h4 className="font-bold text-gray-800 text-lg mb-2">{data.title}</h4>
+                                <p className="text-gray-600 italic">"{data.scenario}"</p>
+                            </div>
+                        </div>
+                        
+                        {/* The Reveal Section */}
+                        <div className={`mt-4 transition-all duration-500 ${revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 absolute bottom-0'}`}>
+                            {revealed && (
+                                <div className={`p-4 rounded-lg border-l-4 ${data.color} bg-gray-50 animate-fade-in`}>
+                                    <strong className="block text-gray-800 text-sm uppercase mb-1">Ethical Choice:</strong>
+                                    <p className="text-gray-800 font-medium">{data.answer}</p>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Button (Footer) */}
+                    {!revealed && (
+                        <div className="p-4 pt-0 mt-auto">
+                            <button 
+                                onClick={() => setRevealed(true)}
+                                className="w-full py-3 rounded-lg border-2 border-brand-dark text-brand-dark font-bold hover:bg-brand-dark hover:text-white transition-colors flex items-center justify-center"
+                            >
+                                <i className="fas fa-eye mr-2"></i> Reveal Ethical Choice
+                            </button>
+                        </div>
+                    )}
+                    {revealed && (
+                        <div className="p-4 pt-0 mt-auto">
+                             <button 
+                                onClick={() => setRevealed(false)}
+                                className="w-full py-3 rounded-lg bg-gray-100 text-gray-500 font-bold hover:bg-gray-200 transition-colors text-sm"
+                            >
+                                Reset
+                            </button>
+                        </div>
+                    )}
+                </div>
+            );
+        };
+
+        const App = () => {
+            const [openSection, setOpenSection] = useState('ethics'); // Default open
+
+            const toggleSection = (id) => {
+                setOpenSection(openSection === id ? null : id);
+            };
+
+            return (
+                <div className="min-h-screen p-4 md:p-8 font-sans text-gray-800 max-w-5xl mx-auto">
+                    
+                    {/* Header */}
+                    <header className="text-center mb-10 fade-in">
+                        <div className="inline-block p-3 rounded-full bg-brand-dark text-white mb-4 shadow-lg">
+                            <i className="fas fa-tooth text-3xl"></i>
+                        </div>
+                        <h1 className="text-3xl md:text-4xl font-bold text-brand-dark mb-2">Ethics & Duty of Care</h1>
+                    </header>
+
+                    {/* Part 1: Concepts (Accordion) */}
+                    <section className="mb-16 fade-in">
+                        <div className="flex items-center mb-6">
+                            <div className="h-px bg-gray-300 flex-grow"></div>
+                            <span className="px-4 text-gray-400 font-bold uppercase text-sm tracking-widest">Key Concepts</span>
+                            <div className="h-px bg-gray-300 flex-grow"></div>
+                        </div>
+                        
+                        <div className="max-w-3xl mx-auto">
+                            {concepts.map((item) => (
+                                <AccordionItem 
+                                    key={item.id} 
+                                    item={item} 
+                                    isOpen={openSection === item.id} 
+                                    onClick={() => toggleSection(item.id)} 
+                                />
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Part 2: Scenarios (Cards) */}
+                    <section className="fade-in">
+                        <div className="flex items-center mb-8">
+                            <div className="h-px bg-gray-300 flex-grow"></div>
+                            <span className="px-4 text-gray-400 font-bold uppercase text-sm tracking-widest">Everyday Ethics</span>
+                            <div className="h-px bg-gray-300 flex-grow"></div>
+                        </div>
+
+                        <p className="text-center text-gray-600 mb-8 max-w-2xl mx-auto">
+                            Ethical dilemmas happen every day. They aren't always big emergencies; often, they are small choices. 
+                            Read the statement, consider the scenario, then reveal the correct action.
+                        </p>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            {scenarios.map((scenario) => (
+                                <ScenarioCard key={scenario.id} data={scenario} />
+                            ))}
+                        </div>
+                    </section>
+
+                    {/* Footer */}
+                    <footer className="mt-16 text-center text-gray-400 text-sm">
+                        <p>© Dental Assisting Training Resource • CHCCOM005 & CHCDIV001</p>
+                    </footer>
+
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
